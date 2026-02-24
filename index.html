@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Moin Book Suppliers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{
+  font-family:Arial, sans-serif;
+  background:#0f3d2e;
+  color:#fff;
+  text-align:center;
+  margin:0;
+}
+header{padding:18px 12px;}
+h1{color:gold;margin:0 0 6px 0;}
+.subtitle{color:#ffd700;font-weight:bold;}
+.quote{
+  background:#145c44;
+  white-space:nowrap;
+  overflow:hidden;
+  padding:10px 0;
+}
+.quote span{
+  display:inline-block;
+  padding-left:100%;
+  animation:scrollQuote 18s linear infinite;
+  font-weight:bold;
+}
+@keyframes scrollQuote{
+  from{transform:translateX(0)}
+  to{transform:translateX(-100%)}
+}
+.wrap{
+  max-width:980px;
+  margin:0 auto;
+  padding:16px;
+}
+.section{
+  background:#145a41;
+  border-radius:12px;
+  padding:14px 14px 6px;
+  margin:14px 0;
+  text-align:left;
+}
+.section h2{
+  margin:0 0 10px 0;
+  color:#ffd700;
+  font-size:18px;
+}
+.section ul{margin:0 0 10px 18px; padding:0;}
+.section li{margin:6px 0;}
+.book{
+  background:#1b5e48;
+  border-radius:10px;
+  padding:12px;
+  margin:10px 0;
+}
+.book-title{font-weight:bold;color:#fff;}
+.qty button{
+  margin:6px 6px 0 0;
+  padding:7px 12px;
+  border:none;
+  border-radius:8px;
+  background:#ffd700;
+  cursor:pointer;
+  font-weight:bold;
+}
+.form{
+  background:#145c44;
+  border-radius:12px;
+  padding:16px;
+  margin:16px 0;
+  text-align:left;
+}
+.form h2{margin:0 0 10px 0;color:#ffd700;}
+input,textarea{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:8px;
+  border:none;
+  box-sizing:border-box;
+}
+.actions{display:flex;gap:10px;flex-wrap:wrap;}
+.actions button{
+  padding:10px 14px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+}
+.email{background:#ffd700;}
+.wa{background:#25D366;color:#fff;}
+.footer{
+  background:#145c44;
+  padding:16px;
+  margin-top:18px;
+  font-size:14px;
+  border-radius:12px;
+  text-align:left;
+}
+.footer b{color:#ffd700;}
+</style>
+
+<script>
+function addBook(book,qty){
+  const box=document.getElementById("order");
+  box.value += book + " - Qty: " + qty + "\n";
+}
+function sendEmail(){
+  const name=document.getElementById("name").value || "";
+  const mobile=document.getElementById("mobile").value || "";
+  const email=document.getElementById("email").value || "";
+  const comment=document.getElementById("comment").value || "";
+  const items=document.getElementById("order").value || "";
+  const body =
+    "Name: " + name + "\n" +
+    "Mobile: " + mobile + "\n" +
+    "Email: " + email + "\n\n" +
+    "Order:\n" + items + "\n" +
+    "Comment:\n" + comment;
+  window.location = "mailto:mdayaz8816@gmail.com?subject=Book Order&body=" + encodeURIComponent(body);
+}
+function sendWhatsApp(){
+  const name=document.getElementById("name").value || "";
+  const mobile=document.getElementById("mobile").value || "";
+  const comment=document.getElementById("comment").value || "";
+  const items=document.getElementById("order").value || "";
+  const msg =
+    "Book Order\n\n" +
+    items + "\n" +
+    "Name: " + name + "\n" +
+    "Mobile: " + mobile + "\n" +
+    (comment ? ("Comment: " + comment) : "");
+  window.open("https://wa.me/919542904125?text=" + encodeURIComponent(msg), "_blank");
+}
+</script>
+</head>
+
+<body>
+<header>
+  <h1>Moin Book Suppliers</h1>
+  <div class="subtitle">All Languages Islamic &amp; School Books Available</div>
+</header>
+
+<div class="quote">
+  <span>“The best among you are those who learn the Qur’an and teach it.”</span>
+</div>
+
+<div class="wrap">
+
+  <div class="section">
+    <h2>Holy Qur’an &amp; Translations</h2>
+    <ul>
+      <li><b>Urdu Translation Roman Script</b> (Aa’la Hazrat Imam Ahmed Raza Khan Barelwi RAH)</li>
+      <li>All Qur’ans available in colour-coded Tajweed and odd paper</li>
+    </ul>
+    
+    <div class="book">
+      <div class="book-title">Urdu Translation Roman Script Qur’an</div>
+      <div class="qty"><button onclick="addBook('Urdu Translation Roman Script Qur’an',1)">1</button>
+<button onclick="addBook('Urdu Translation Roman Script Qur’an',3)">3</button>
+<button onclick="addBook('Urdu Translation Roman Script Qur’an',5)">5</button>
+<button onclick="addBook('Urdu Translation Roman Script Qur’an',7)">7</button>
+<button onclick="addBook('Urdu Translation Roman Script Qur’an',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Manadar Qur’an (81 No)</div>
+      <div class="qty"><button onclick="addBook('Manadar quran 81no',1)">1</button>
+<button onclick="addBook('Manadar quran 81no',3)">3</button>
+<button onclick="addBook('Manadar quran 81no',5)">5</button>
+<button onclick="addBook('Manadar quran 81no',7)">7</button>
+<button onclick="addBook('Manadar quran 81no',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Bagar Manadar Qur’an (3 No)</div>
+      <div class="qty"><button onclick="addBook('bagar manadar quran 3no',1)">1</button>
+<button onclick="addBook('bagar manadar quran 3no',3)">3</button>
+<button onclick="addBook('bagar manadar quran 3no',5)">5</button>
+<button onclick="addBook('bagar manadar quran 3no',7)">7</button>
+<button onclick="addBook('bagar manadar quran 3no',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Qur’an (1 No)</div>
+      <div class="qty"><button onclick="addBook('quran 1no',1)">1</button>
+<button onclick="addBook('quran 1no',3)">3</button>
+<button onclick="addBook('quran 1no',5)">5</button>
+<button onclick="addBook('quran 1no',7)">7</button>
+<button onclick="addBook('quran 1no',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Qur’an (123 No)</div>
+      <div class="qty"><button onclick="addBook('quran123no',1)">1</button>
+<button onclick="addBook('quran123no',3)">3</button>
+<button onclick="addBook('quran123no',5)">5</button>
+<button onclick="addBook('quran123no',7)">7</button>
+<button onclick="addBook('quran123no',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Qur’an (23 No)</div>
+      <div class="qty"><button onclick="addBook('quran23no',1)">1</button>
+<button onclick="addBook('quran23no',3)">3</button>
+<button onclick="addBook('quran23no',5)">5</button>
+<button onclick="addBook('quran23no',7)">7</button>
+<button onclick="addBook('quran23no',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Qur’an (126 No)</div>
+      <div class="qty"><button onclick="addBook('quran126no',1)">1</button>
+<button onclick="addBook('quran126no',3)">3</button>
+<button onclick="addBook('quran126no',5)">5</button>
+<button onclick="addBook('quran126no',7)">7</button>
+<button onclick="addBook('quran126no',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Qur’an-e-Mubeen</div>
+      <div class="qty"><button onclick="addBook('quran e Mubeen',1)">1</button>
+<button onclick="addBook('quran e Mubeen',3)">3</button>
+<button onclick="addBook('quran e Mubeen',5)">5</button>
+<button onclick="addBook('quran e Mubeen',7)">7</button>
+<button onclick="addBook('quran e Mubeen',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Al Qur’an Kanzul Iman (Arabic, Roman English)</div>
+      <div class="qty"><button onclick="addBook('al quran kanzul iman',1)">1</button>
+<button onclick="addBook('al quran kanzul iman',3)">3</button>
+<button onclick="addBook('al quran kanzul iman',5)">5</button>
+<button onclick="addBook('al quran kanzul iman',7)">7</button>
+<button onclick="addBook('al quran kanzul iman',9)">9</button></div>
+    </div>
+    
+  </div>
+
+  <div class="section">
+    <h2>Surahs &amp; Selected Portions</h2>
+    
+    <div class="book">
+      <div class="book-title">Pakistani Panj Surah (Arabic, English, Telugu, Hindi)</div>
+      <div class="qty"><button onclick="addBook('Pakistani panj surah',1)">1</button>
+<button onclick="addBook('Pakistani panj surah',3)">3</button>
+<button onclick="addBook('Pakistani panj surah',5)">5</button>
+<button onclick="addBook('Pakistani panj surah',7)">7</button>
+<button onclick="addBook('Pakistani panj surah',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Surah Yaseen (Arabic, Telugu, English)</div>
+      <div class="qty"><button onclick="addBook('surah Yaseen',1)">1</button>
+<button onclick="addBook('surah Yaseen',3)">3</button>
+<button onclick="addBook('surah Yaseen',5)">5</button>
+<button onclick="addBook('surah Yaseen',7)">7</button>
+<button onclick="addBook('surah Yaseen',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Surah Baqarah</div>
+      <div class="qty"><button onclick="addBook('surah baqrah',1)">1</button>
+<button onclick="addBook('surah baqrah',3)">3</button>
+<button onclick="addBook('surah baqrah',5)">5</button>
+<button onclick="addBook('surah baqrah',7)">7</button>
+<button onclick="addBook('surah baqrah',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Surah Kahf</div>
+      <div class="qty"><button onclick="addBook('surah kahf',1)">1</button>
+<button onclick="addBook('surah kahf',3)">3</button>
+<button onclick="addBook('surah kahf',5)">5</button>
+<button onclick="addBook('surah kahf',7)">7</button>
+<button onclick="addBook('surah kahf',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Sahi Tareeqa-e-Fatiha</div>
+      <div class="qty"><button onclick="addBook('sahi tareeqa fatiha',1)">1</button>
+<button onclick="addBook('sahi tareeqa fatiha',3)">3</button>
+<button onclick="addBook('sahi tareeqa fatiha',5)">5</button>
+<button onclick="addBook('sahi tareeqa fatiha',7)">7</button>
+<button onclick="addBook('sahi tareeqa fatiha',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Panj Para Set (1–30)</div>
+      <div class="qty"><button onclick="addBook('panj para set 1to30',1)">1</button>
+<button onclick="addBook('panj para set 1to30',3)">3</button>
+<button onclick="addBook('panj para set 1to30',5)">5</button>
+<button onclick="addBook('panj para set 1to30',7)">7</button>
+<button onclick="addBook('panj para set 1to30',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">30 Para Set</div>
+      <div class="qty"><button onclick="addBook('30 para set',1)">1</button>
+<button onclick="addBook('30 para set',3)">3</button>
+<button onclick="addBook('30 para set',5)">5</button>
+<button onclick="addBook('30 para set',7)">7</button>
+<button onclick="addBook('30 para set',9)">9</button></div>
+    </div>
+    
+  </div>
+
+  <div class="section">
+    <h2>Islamic Books &amp; Hadith</h2>
+    
+    <div class="book">
+      <div class="book-title">Fazail-e-Amaal (All parts) – Arabic/Urdu, Roman English, Hindi, Telugu</div>
+      <div class="qty"><button onclick="addBook('fazail-e-amaal',1)">1</button>
+<button onclick="addBook('fazail-e-amaal',3)">3</button>
+<button onclick="addBook('fazail-e-amaal',5)">5</button>
+<button onclick="addBook('fazail-e-amaal',7)">7</button>
+<button onclick="addBook('fazail-e-amaal',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Muntakhab Ahadith – Arabic/Urdu, Roman English, Hindi, Telugu</div>
+      <div class="qty"><button onclick="addBook('muntakhab ahadith',1)">1</button>
+<button onclick="addBook('muntakhab ahadith',3)">3</button>
+<button onclick="addBook('muntakhab ahadith',5)">5</button>
+<button onclick="addBook('muntakhab ahadith',7)">7</button>
+<button onclick="addBook('muntakhab ahadith',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Bahishti Zewar – Arabic/Urdu, Roman English, Hindi, Telugu</div>
+      <div class="qty"><button onclick="addBook('bahishti zewar',1)">1</button>
+<button onclick="addBook('bahishti zewar',3)">3</button>
+<button onclick="addBook('bahishti zewar',5)">5</button>
+<button onclick="addBook('bahishti zewar',7)">7</button>
+<button onclick="addBook('bahishti zewar',9)">9</button></div>
+    </div>
+    
+  </div>
+
+  <div class="section">
+    <h2>Learning &amp; Madarsa Books</h2>
+    
+    <div class="book">
+      <div class="book-title">Pare-E-Amma</div>
+      <div class="qty"><button onclick="addBook('Pare-E-Amma',1)">1</button>
+<button onclick="addBook('Pare-E-Amma',3)">3</button>
+<button onclick="addBook('Pare-E-Amma',5)">5</button>
+<button onclick="addBook('Pare-E-Amma',7)">7</button>
+<button onclick="addBook('Pare-E-Amma',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Ashrafi Namaz Mukammil</div>
+      <div class="qty"><button onclick="addBook('Ashrafi Namaz Mukammil',1)">1</button>
+<button onclick="addBook('Ashrafi Namaz Mukammil',3)">3</button>
+<button onclick="addBook('Ashrafi Namaz Mukammil',5)">5</button>
+<button onclick="addBook('Ashrafi Namaz Mukammil',7)">7</button>
+<button onclick="addBook('Ashrafi Namaz Mukammil',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Tarjuma-E-Qur’an</div>
+      <div class="qty"><button onclick="addBook('Tarjuma-E-Qur’an',1)">1</button>
+<button onclick="addBook('Tarjuma-E-Qur’an',3)">3</button>
+<button onclick="addBook('Tarjuma-E-Qur’an',5)">5</button>
+<button onclick="addBook('Tarjuma-E-Qur’an',7)">7</button>
+<button onclick="addBook('Tarjuma-E-Qur’an',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Yassarnal Qur’an</div>
+      <div class="qty"><button onclick="addBook('Yassarnal Qur’an',1)">1</button>
+<button onclick="addBook('Yassarnal Qur’an',3)">3</button>
+<button onclick="addBook('Yassarnal Qur’an',5)">5</button>
+<button onclick="addBook('Yassarnal Qur’an',7)">7</button>
+<button onclick="addBook('Yassarnal Qur’an',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Chalees Duaen</div>
+      <div class="qty"><button onclick="addBook('Chalees Duaen',1)">1</button>
+<button onclick="addBook('Chalees Duaen',3)">3</button>
+<button onclick="addBook('Chalees Duaen',5)">5</button>
+<button onclick="addBook('Chalees Duaen',7)">7</button>
+<button onclick="addBook('Chalees Duaen',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Namaz Ka Tariqa (Telugu)</div>
+      <div class="qty"><button onclick="addBook('namaz ka tariqa in telugu',1)">1</button>
+<button onclick="addBook('namaz ka tariqa in telugu',3)">3</button>
+<button onclick="addBook('namaz ka tariqa in telugu',5)">5</button>
+<button onclick="addBook('namaz ka tariqa in telugu',7)">7</button>
+<button onclick="addBook('namaz ka tariqa in telugu',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Noorani Qaida (English, Arabic)</div>
+      <div class="qty"><button onclick="addBook('norrani qaida in English,arabic',1)">1</button>
+<button onclick="addBook('norrani qaida in English,arabic',3)">3</button>
+<button onclick="addBook('norrani qaida in English,arabic',5)">5</button>
+<button onclick="addBook('norrani qaida in English,arabic',7)">7</button>
+<button onclick="addBook('norrani qaida in English,arabic',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Ayat-e-Ilahiya</div>
+      <div class="qty"><button onclick="addBook('ayat e ilahiya',1)">1</button>
+<button onclick="addBook('ayat e ilahiya',3)">3</button>
+<button onclick="addBook('ayat e ilahiya',5)">5</button>
+<button onclick="addBook('ayat e ilahiya',7)">7</button>
+<button onclick="addBook('ayat e ilahiya',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Deeniyat (English) Part 1 &amp; 2</div>
+      <div class="qty"><button onclick="addBook('deeniyat in english part 1and2',1)">1</button>
+<button onclick="addBook('deeniyat in english part 1and2',3)">3</button>
+<button onclick="addBook('deeniyat in english part 1and2',5)">5</button>
+<button onclick="addBook('deeniyat in english part 1and2',7)">7</button>
+<button onclick="addBook('deeniyat in english part 1and2',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Hamari Urdu Teacher (Telugu)</div>
+      <div class="qty"><button onclick="addBook('hamari Urdu teacher in telugu',1)">1</button>
+<button onclick="addBook('hamari Urdu teacher in telugu',3)">3</button>
+<button onclick="addBook('hamari Urdu teacher in telugu',5)">5</button>
+<button onclick="addBook('hamari Urdu teacher in telugu',7)">7</button>
+<button onclick="addBook('hamari Urdu teacher in telugu',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Bolta Qaida Part 1 &amp; 2</div>
+      <div class="qty"><button onclick="addBook('bolta qaida part 1,2',1)">1</button>
+<button onclick="addBook('bolta qaida part 1,2',3)">3</button>
+<button onclick="addBook('bolta qaida part 1,2',5)">5</button>
+<button onclick="addBook('bolta qaida part 1,2',7)">7</button>
+<button onclick="addBook('bolta qaida part 1,2',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Hamari Kitab Parts 1–5</div>
+      <div class="qty"><button onclick="addBook('hamari kitab all parts 1to5',1)">1</button>
+<button onclick="addBook('hamari kitab all parts 1to5',3)">3</button>
+<button onclick="addBook('hamari kitab all parts 1to5',5)">5</button>
+<button onclick="addBook('hamari kitab all parts 1to5',7)">7</button>
+<button onclick="addBook('hamari kitab all parts 1to5',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Saccha Deen Parts 1–5</div>
+      <div class="qty"><button onclick="addBook('saccha deen all parts 1to5',1)">1</button>
+<button onclick="addBook('saccha deen all parts 1to5',3)">3</button>
+<button onclick="addBook('saccha deen all parts 1to5',5)">5</button>
+<button onclick="addBook('saccha deen all parts 1to5',7)">7</button>
+<button onclick="addBook('saccha deen all parts 1to5',9)">9</button></div>
+    </div>
+    
+  </div>
+
+  <div class="section">
+    <h2>Islamic Items Available</h2>
+    
+    <div class="book">
+      <div class="book-title">Janamaz (Prayer Mat)</div>
+      <div class="qty"><button onclick="addBook('janamaz',1)">1</button>
+<button onclick="addBook('janamaz',3)">3</button>
+<button onclick="addBook('janamaz',5)">5</button>
+<button onclick="addBook('janamaz',7)">7</button>
+<button onclick="addBook('janamaz',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Qur’an Ghilaf</div>
+      <div class="qty"><button onclick="addBook('quran ghilaf',1)">1</button>
+<button onclick="addBook('quran ghilaf',3)">3</button>
+<button onclick="addBook('quran ghilaf',5)">5</button>
+<button onclick="addBook('quran ghilaf',7)">7</button>
+<button onclick="addBook('quran ghilaf',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Miswak</div>
+      <div class="qty"><button onclick="addBook('miswaak',1)">1</button>
+<button onclick="addBook('miswaak',3)">3</button>
+<button onclick="addBook('miswaak',5)">5</button>
+<button onclick="addBook('miswaak',7)">7</button>
+<button onclick="addBook('miswaak',9)">9</button></div>
+    </div>
+    
+    
+    <div class="book">
+      <div class="book-title">Stationery Items</div>
+      <div class="qty"><button onclick="addBook('stationary items',1)">1</button>
+<button onclick="addBook('stationary items',3)">3</button>
+<button onclick="addBook('stationary items',5)">5</button>
+<button onclick="addBook('stationary items',7)">7</button>
+<button onclick="addBook('stationary items',9)">9</button></div>
+    </div>
+    
+  </div>
+
+  <div class="form">
+    <h2>Order Form</h2>
+    <input id="name" placeholder="Name">
+    <input id="mobile" placeholder="Mobile">
+    <input id="email" placeholder="Email (optional)">
+    <textarea id="order" rows="7" placeholder="Selected items auto appear here"></textarea>
+    <textarea id="comment" rows="4" maxlength="1000" placeholder="Comment (max 1000 characters)"></textarea>
+    <div class="actions">
+      <button class="email" type="button" onclick="sendEmail()">Submit via Email</button>
+      <button class="wa" type="button" onclick="sendWhatsApp()">Order via WhatsApp</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>
+      To place an order, please send a WhatsApp message mentioning the book name and quantity. Kindly include your full name and complete delivery address.
+      Payment must be made at the time of placing the order. Orders will be delivered to the provided address.
+      For deliveries outside Hanamkonda, Kazipet, and Warangal, additional courier charges will be added to the bill.
+      May Allah bless your pursuit of Islamic knowledge. Ameen.
+    </p>
+    <p><b>Contact:</b> +91 95429 04125</p>
+    <p><b>For any further information regarding books, kindly contact us.</b></p>
+    <p>If you need your choice author translation books please contact us on <b>(9542904125, 9640434123)</b>. We provide translation services for books.</p>
+  </div>
+
+
+<p><b>If you need translation services for books by your preferred author, 
+please contact us at 9542904125 or 9640434123. 
+We provide professional book translation services.</b></p>
+
+</div>
+</body>
+</html>
